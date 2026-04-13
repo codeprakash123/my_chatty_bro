@@ -4,36 +4,46 @@ import { useAuth } from './AuthContext';
 
 const SocketContext = createContext();
 
-export const useSocketContext=()=>{
+export const useSocketContext = () => {
     return useContext(SocketContext);
-}
+};
 
-export const SocketContextProvider=({children})=>{
-    const [socket , setSocket]= useState(null);
-    const [onlineUser,setOnlineUser]=useState([]);
-    const {authUser} = useAuth();
-    useEffect(()=>{
-        if(authUser){
-            const socket = io("https://slrtech-chatapp.onrender.com/",{
-                query:{
-                    userId:authUser?._id,
+export const SocketContextProvider = ({ children }) => {
+    const [socket, setSocket] = useState(null);
+    const [onlineUser, setOnlineUser] = useState([]);
+    const { authUser } = useAuth();
+
+    useEffect(() => {
+        if (authUser) {
+            // Use relative URL in production, localhost in development
+            const socketURL = window.location.hostname === 'localhost' 
+                ? 'http://localhost:3000' 
+                : window.location.origin;
+
+            const newSocket = io(socketURL, {
+                query: {
+                    userId: authUser?._id,
                 }
-            })
-            socket.on("getOnlineUsers",(users)=>{
-                setOnlineUser(users)
             });
-            setSocket(socket);
-            return()=>socket.close();
-        }else{
-            if(socket){
+
+            newSocket.on("getOnlineUsers", (users) => {
+                setOnlineUser(users);
+            });
+
+            setSocket(newSocket);
+
+            return () => newSocket.close();
+        } else {
+            if (socket) {
                 socket.close();
-                setSocket(null); 
+                setSocket(null);
             }
         }
-    },[authUser]);
-    return(
-    <SocketContext.Provider value={{socket , onlineUser}}>
-        {children}
-    </SocketContext.Provider>
-    )
-}
+    }, [authUser]);
+
+    return (
+        <SocketContext.Provider value={{ socket, onlineUser }}>
+            {children}
+        </SocketContext.Provider>
+    );
+};

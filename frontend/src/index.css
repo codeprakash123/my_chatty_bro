@@ -2,10 +2,718 @@
 @tailwind components;
 @tailwind utilities;
 
-body{
-  background: linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),url('../public/bg.jpg');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+/* ========================================
+   CHATTRIX — WhatsApp Dark Mode Design System
+   ======================================== */
+
+:root {
+  /* WhatsApp Dark Mode Colors */
+  --wa-bg-deep: #111b21;
+  --wa-bg-panel: #202c33;
+  --wa-bg-header: #202c33;
+  --wa-bg-input: #2a3942;
+  --wa-bg-hover: #2a3942;
+  --wa-bg-active: #2a3942;
+  --wa-bg-chat: #0b141a;
+  --wa-bg-bubble-out: #005c4b;
+  --wa-bg-bubble-in: #202c33;
+  --wa-bg-bubble-out-hover: #025144;
+  --wa-bg-bubble-in-hover: #1d2a31;
+  
+  /* Accent Colors */
+  --wa-green: #00a884;
+  --wa-green-dark: #008f72;
+  --wa-green-light: #25d366;
+  --wa-teal: #00a884;
+  --wa-blue: #53bdeb;
+  --wa-blue-check: #53bdeb;
+  
+  /* Text Colors */
+  --wa-text-primary: #e9edef;
+  --wa-text-secondary: #8696a0;
+  --wa-text-green: #00a884;
+  --wa-text-bubble-out: #e9edef;
+  --wa-text-bubble-in: #e9edef;
+  --wa-text-time: #ffffff99;
+  --wa-text-time-in: #ffffff80;
+  
+  /* Border Colors */
+  --wa-border: #2a3942;
+  --wa-border-light: #313d45;
+  
+  /* Shadows */
+  --wa-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --wa-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  
+  /* Fonts */
+  --wa-font: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+  
+  /* Spacing */
+  --wa-sidebar-width: 380px;
+  --wa-header-height: 60px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--wa-font);
+  background-color: var(--wa-bg-deep);
+  color: var(--wa-text-primary);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ========================================
+   SCROLLBAR — WhatsApp Style
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(134, 150, 160, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(134, 150, 160, 0.5);
+}
+
+/* ========================================
+   CHAT WALLPAPER PATTERN
+   ======================================== */
+
+.chat-wallpaper {
+  background-color: var(--wa-bg-chat);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cdefs%3E%3Cstyle%3E.a%7Bfill:%23ffffff;opacity:0.03%7D%3C/style%3E%3C/defs%3E%3Ccircle class='a' cx='20' cy='20' r='2'/%3E%3Ccircle class='a' cx='80' cy='40' r='1.5'/%3E%3Ccircle class='a' cx='140' cy='25' r='2'/%3E%3Ccircle class='a' cx='50' cy='80' r='1'/%3E%3Ccircle class='a' cx='110' cy='70' r='2'/%3E%3Ccircle class='a' cx='170' cy='90' r='1.5'/%3E%3Ccircle class='a' cx='30' cy='130' r='2'/%3E%3Ccircle class='a' cx='90' cy='120' r='1'/%3E%3Ccircle class='a' cx='160' cy='140' r='2'/%3E%3Ccircle class='a' cx='60' cy='170' r='1.5'/%3E%3Ccircle class='a' cx='120' cy='160' r='2'/%3E%3Ccircle class='a' cx='180' cy='180' r='1'/%3E%3Crect class='a' x='40' y='50' width='4' height='4' rx='1' transform='rotate(45 42 52)'/%3E%3Crect class='a' x='100' y='100' width='3' height='3' rx='1' transform='rotate(30 101.5 101.5)'/%3E%3Crect class='a' x='150' y='60' width='4' height='4' rx='1' transform='rotate(60 152 62)'/%3E%3Cpath class='a' d='M10 100 L14 96 L18 100 L14 104Z'/%3E%3Cpath class='a' d='M70 150 L73 147 L76 150 L73 153Z'/%3E%3Cpath class='a' d='M130 30 L133 27 L136 30 L133 33Z'/%3E%3C/svg%3E");
+}
+
+/* ========================================
+   MESSAGE BUBBLES — WhatsApp Style
+   ======================================== */
+
+.msg-bubble {
+  max-width: 65%;
+  padding: 6px 7px 8px 9px;
+  border-radius: 7.5px;
+  position: relative;
+  margin-bottom: 2px;
+  line-height: 1.35;
+  font-size: 14.2px;
+  word-wrap: break-word;
+  box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+}
+
+.msg-out {
+  background-color: var(--wa-bg-bubble-out);
+  color: var(--wa-text-bubble-out);
+  margin-left: auto;
+  border-top-right-radius: 0;
+}
+
+.msg-in {
+  background-color: var(--wa-bg-bubble-in);
+  color: var(--wa-text-bubble-in);
+  margin-right: auto;
+  border-top-left-radius: 0;
+}
+
+.msg-time {
+  font-size: 11px;
+  color: var(--wa-text-time);
+  float: right;
+  margin: 4px 0 -4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ========================================
+   TYPING INDICATOR
+   ======================================== */
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+}
+
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--wa-text-secondary);
+  animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* ========================================
+   DATE SEPARATOR
+   ======================================== */
+
+.date-separator {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.date-separator span {
+  background-color: #182229;
+  color: var(--wa-text-secondary);
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border-radius: 7.5px;
+  box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGreen {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 168, 132, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(0, 168, 132, 0); }
+}
+
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+
+.animate-slide-left { animation: slideInLeft 0.3s ease-out; }
+.animate-slide-right { animation: slideInRight 0.3s ease-out; }
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+.animate-fade-in-up { animation: fadeInUp 0.4s ease-out; }
+.animate-scale-in { animation: scaleIn 0.2s ease-out; }
+
+/* ========================================
+   CUSTOM SPINNER
+   ======================================== */
+
+.wa-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--wa-border);
+  border-top-color: var(--wa-green);
+  border-radius: 50%;
+  animation: spinLoader 0.8s linear infinite;
+}
+
+.wa-spinner-sm {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--wa-border);
+  border-top-color: var(--wa-green);
+  border-radius: 50%;
+  animation: spinLoader 0.8s linear infinite;
+}
+
+/* ========================================
+   MODAL OVERLAY
+   ======================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  background-color: var(--wa-bg-panel);
+  border-radius: 6px;
+  padding: 22px 24px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: var(--wa-shadow-lg);
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* ========================================
+   PROFILE DRAWER
+   ======================================== */
+
+.profile-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--wa-bg-panel);
+  z-index: 50;
+  animation: slideInLeft 0.25s ease-out;
+  overflow-y: auto;
+}
+
+.profile-drawer-header {
+  background-color: var(--wa-bg-header);
+  padding: 60px 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ========================================
+   INPUT STYLES
+   ======================================== */
+
+.wa-input {
+  background-color: var(--wa-bg-input);
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--wa-text-primary);
+  font-size: 15px;
+  font-family: var(--wa-font);
+  outline: none;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.wa-input::placeholder {
+  color: var(--wa-text-secondary);
+}
+
+.wa-input:focus {
+  background-color: #1f2c34;
+}
+
+/* ========================================
+   AUTH PAGE STYLES
+   ======================================== */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--wa-green) 0%, var(--wa-green) 220px, var(--wa-bg-deep) 220px);
+  padding: 20px;
+}
+
+.auth-card {
+  background-color: var(--wa-bg-panel);
+  border-radius: 6px;
+  box-shadow: var(--wa-shadow-lg);
+  width: 100%;
+  max-width: 460px;
+  overflow: hidden;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.auth-header {
+  padding: 30px 32px 20px;
+  text-align: center;
+}
+
+.auth-logo {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 16px;
+  background: linear-gradient(135deg, var(--wa-green), var(--wa-green-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  box-shadow: 0 4px 20px rgba(0, 168, 132, 0.3);
+}
+
+.auth-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--wa-text-primary);
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  font-size: 14px;
+  color: var(--wa-text-secondary);
+}
+
+.auth-form {
+  padding: 10px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--wa-green);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.auth-input {
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid var(--wa-border);
+  padding: 8px 0;
+  color: var(--wa-text-primary);
+  font-size: 16px;
+  font-family: var(--wa-font);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.auth-input:focus {
+  border-bottom-color: var(--wa-green);
+}
+
+.auth-input::placeholder {
+  color: var(--wa-text-secondary);
+  font-size: 14px;
+}
+
+.auth-btn {
+  margin-top: 8px;
+  background: linear-gradient(135deg, var(--wa-green), var(--wa-green-dark));
+  color: white;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--wa-font);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.auth-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 168, 132, 0.4);
+}
+
+.auth-btn:active {
+  transform: translateY(0);
+}
+
+.auth-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-link {
+  text-align: center;
+  padding: 16px 32px 24px;
+  font-size: 14px;
+  color: var(--wa-text-secondary);
+}
+
+.auth-link a {
+  color: var(--wa-green);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.auth-link a:hover {
+  color: var(--wa-green-light);
+  text-decoration: underline;
+}
+
+/* Gender selector */
+.gender-selector {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.gender-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border: 2px solid var(--wa-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: var(--wa-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.gender-option:hover {
+  border-color: var(--wa-text-secondary);
+}
+
+.gender-option.active {
+  border-color: var(--wa-green);
+  color: var(--wa-green);
+  background-color: rgba(0, 168, 132, 0.08);
+}
+
+/* Password field wrapper */
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--wa-text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  font-size: 18px;
+  transition: color 0.2s;
+}
+
+.password-toggle:hover {
+  color: var(--wa-text-primary);
+}
+
+/* ========================================
+   EMOJI PICKER
+   ======================================== */
+
+.emoji-picker {
+  position: absolute;
+  bottom: 60px;
+  left: 10px;
+  background-color: var(--wa-bg-panel);
+  border-radius: 10px;
+  box-shadow: var(--wa-shadow-lg);
+  width: 320px;
+  max-height: 350px;
+  overflow: hidden;
+  animation: fadeInUp 0.2s ease-out;
+  z-index: 40;
+}
+
+.emoji-picker-search {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--wa-border);
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  padding: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.emoji-item {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+}
+
+.emoji-item:hover {
+  background-color: var(--wa-bg-hover);
+}
+
+.emoji-category-label {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--wa-text-secondary);
+  padding: 4px 4px 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* ========================================
+   UNREAD BADGE
+   ======================================== */
+
+.unread-badge {
+  background-color: var(--wa-green);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+/* ========================================
+   SCROLL TO BOTTOM BUTTON
+   ======================================== */
+
+.scroll-bottom-btn {
+  position: absolute;
+  bottom: 70px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--wa-bg-panel);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wa-text-secondary);
+  font-size: 20px;
+  transition: all 0.2s;
+  animation: fadeIn 0.2s ease;
+  z-index: 10;
+}
+
+.scroll-bottom-btn:hover {
+  background-color: var(--wa-bg-hover);
+  color: var(--wa-text-primary);
+}
+
+/* ========================================   
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --wa-sidebar-width: 100%;
+  }
+  
+  .auth-container {
+    background: linear-gradient(180deg, var(--wa-green) 0%, var(--wa-green) 160px, var(--wa-bg-deep) 160px);
+  }
+  
+  .auth-card {
+    max-width: 100%;
+  }
+  
+  .msg-bubble {
+    max-width: 85%;
+  }
+  
+  .emoji-picker {
+    width: 280px;
+  }
+}
+
+/* ========================================
+   ONLINE STATUS DOT
+   ======================================== */
+
+.online-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--wa-green-light);
+  border-radius: 50%;
+  border: 2px solid var(--wa-bg-panel);
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+}
+
+/* ========================================
+   TOAST OVERRIDES
+   ======================================== */
+
+.Toastify__toast-container {
+  z-index: 9999 !important;
+}
+
+.Toastify__toast {
+  background-color: var(--wa-bg-panel) !important;
+  color: var(--wa-text-primary) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--wa-shadow-lg) !important;
+  font-family: var(--wa-font) !important;
+}
+
+.Toastify__toast--success .Toastify__progress-bar {
+  background: var(--wa-green) !important;
+}
+
+.Toastify__toast--error .Toastify__progress-bar {
+  background: #ea4335 !important;
+}
+
+.Toastify__toast--info .Toastify__progress-bar {
+  background: var(--wa-blue) !important;
+}
+
+.Toastify__close-button {
+  color: var(--wa-text-secondary) !important;
 }
